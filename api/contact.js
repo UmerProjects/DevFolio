@@ -1,4 +1,18 @@
 const nodemailer = require('nodemailer');
+const { isConfigured, pipeline } = require('./_lib/redis');
+
+// Attaches the name/email from the contact form to the visitor in the admin dashboard.
+async function rememberVisitor(vid, name, email) {
+	if (!/^[a-z0-9]{8,32}$/i.test(vid) || !isConfigured()) return;
+	try {
+		await pipeline([
+			['HSET', `visitor:${vid}`, 'name', name.slice(0, 100), 'email', email.slice(0, 200), 'contactedAt', Date.now()],
+			['EXPIRE', `visitor:${vid}`, 365 * 24 * 60 * 60]
+		]);
+	} catch (err) {
+		console.error('rememberVisitor failed:', err);
+	}
+}
 
 module.exports = async (req, res) => {
 	if (req.method !== 'POST') {
@@ -10,12 +24,13 @@ module.exports = async (req, res) => {
 		let email = '';
 		let subject = '';
 		let message = '';
+		let vid = '';
 		const contentType = req.headers['content-type'] || '';
 
 		if (contentType.includes('application/json')) {
-			({ name = '', email = '', subject = '', message = '' } = req.body || {});
+			({ name = '', email = '', subject = '', message = '', vid = '' } = req.body || {});
 		} else if (contentType.includes('application/x-www-form-urlencoded')) {
-			({ name = '', email = '', subject = '', message = '' } = req.body || {});
+			({ name = '', email = '', subject = '', message = '', vid = '' } = req.body || {});
 		} else {
 			return res.status(400).send('Unsupported Content-Type.');
 		}
@@ -65,6 +80,8 @@ module.exports = async (req, res) => {
 			].join('\n'),
 			replyTo: `${name} <${email}>`
 		});
+
+		await rememberVisitor(String(vid || '').trim(), name, email);
 
 		return res.status(200).send('OK');
 	} catch (err) {

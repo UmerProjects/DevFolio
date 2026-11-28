@@ -794,6 +794,29 @@
         background: var(--grad);
         box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.6);
       }
+      /* mobile-app card: icon thumbnail instead of a site screenshot */
+      .app-thumb {
+        display: grid;
+        place-items: center;
+        background: radial-gradient(
+            circle at 50% 45%,
+            rgba(108, 140, 255, 0.35),
+            transparent 60%
+          ),
+          linear-gradient(135deg, #1a2338, #111726);
+      }
+      .app-thumb-icon {
+        font-size: 5.5rem;
+        line-height: 1;
+        color: transparent;
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .proj:hover .app-thumb-icon {
+        transform: scale(1.08) translateY(-4px);
+      }
       .proj-body {
         padding: 22px 24px 26px;
         display: flex;
@@ -1367,10 +1390,81 @@
             <h2 class="sec-title">Featured Projects</h2>
             <p class="sec-lead">
               A selection of production platforms I've built — from large-scale
-              storefronts to fintech and full-stack web apps.
+              storefronts and fintech to tax-tech, e-learning and mobile apps.
             </p>
           </div>
           <div class="proj-grid">
+            <div class="proj reveal" data-tilt>
+              <div class="proj-thumb">
+                <img loading="lazy" alt="Taxkar tax services platform preview"
+                  src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Ftaxkar.pk?w=640&h=400" />
+                <div class="proj-icon"><i class="bi bi-receipt"></i></div>
+              </div>
+              <div class="proj-body">
+                <h3>Taxkar — Online Tax &amp; Financial Services Platform</h3>
+                <p>
+                  A tax and business services platform for Pakistan — income tax
+                  filing, NTN, GST and SECP company registration, order tracking,
+                  a salary tax calculator and CA consultation.
+                </p>
+                <a class="proj-link" href="https://taxkar.pk" target="_blank" rel="noopener">
+                  taxkar.pk <i class="bi bi-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+            <div class="proj reveal" data-tilt>
+              <div class="proj-thumb app-thumb">
+                <i class="bi bi-phone app-thumb-icon"></i>
+                <div class="proj-icon"><i class="bi bi-google-play"></i></div>
+              </div>
+              <div class="proj-body">
+                <h3>Taxkar Mobile App</h3>
+                <p>
+                  The Taxkar app on Google Play — Google/email sign-in, service
+                  ordering with live order tracking, a salary tax estimator, an AI
+                  assistant and direct WhatsApp/call support.
+                </p>
+                <a class="proj-link" href="https://play.google.com/store/apps/details?id=com.taxkar.app" target="_blank" rel="noopener">
+                  Get it on Google Play <i class="bi bi-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+            <div class="proj reveal" data-tilt>
+              <div class="proj-thumb">
+                <img loading="lazy" alt="AZ EdTech e-learning platform preview"
+                  src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fapp.azinternational.com.pk?w=640&h=400" />
+                <div class="proj-icon"><i class="bi bi-mortarboard"></i></div>
+              </div>
+              <div class="proj-body">
+                <h3>AZ EdTech — School E-Learning System</h3>
+                <p>
+                  A school e-learning web app with grade-wise resources from
+                  Playgroup to Grade 5, school management, a paper maker and
+                  AI-powered tools for teachers.
+                </p>
+                <a class="proj-link" href="https://app.azinternational.com.pk" target="_blank" rel="noopener">
+                  app.azinternational.com.pk <i class="bi bi-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+            <div class="proj reveal" data-tilt>
+              <div class="proj-thumb">
+                <img loading="lazy" alt="Shahbaz Hannan &amp; Co. website preview"
+                  src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fshco.pk?w=640&h=400" />
+                <div class="proj-icon"><i class="bi bi-briefcase"></i></div>
+              </div>
+              <div class="proj-body">
+                <h3>Chartered Accountancy Firm Website</h3>
+                <p>
+                  Corporate website for Shahbaz Hannan &amp; Co., a Lahore CA firm —
+                  service and industry pages, a tax insights blog, client reviews
+                  and a consultation booking form.
+                </p>
+                <a class="proj-link" href="https://shco.pk" target="_blank" rel="noopener">
+                  shco.pk <i class="bi bi-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
             <div class="proj reveal" data-tilt>
               <div class="proj-thumb">
                 <img loading="lazy" alt="Fountains storefront preview"
@@ -1768,10 +1862,12 @@
         mOk.style.display = "none";
         mLoad.style.display = "block";
         try {
+          const data = new FormData(form);
+          if (window.vfVisitorId) data.append("vid", window.vfVisitorId);
           const res = await fetch(form.action, {
             method: "POST",
             headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            body: new URLSearchParams(new FormData(form)),
+            body: new URLSearchParams(data),
           });
           mLoad.style.display = "none";
           if (res.ok) {
@@ -1788,5 +1884,6 @@
         }
       });
     </script>
+    <script src="assets/js/visit-tracker.js" defer></script>
   </body>
 </html>

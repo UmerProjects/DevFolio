@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Visitors — Admin</title>
+    <link href="assets/img/favicon.png" rel="icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0f1a;
+        --bg-soft: #111726;
+        --card: #151c2e;
+        --card-2: #1a2338;
+        --line: rgba(255, 255, 255, 0.08);
+        --line-2: rgba(255, 255, 255, 0.14);
+        --text: #e8ecf4;
+        --muted: #9aa6bf;
+        --brand: #6c8cff;
+        --brand-hi: #93a9ff;
+        --grad: linear-gradient(120deg, #6c8cff, #a06bff 55%, #22d3ee);
+        --good: #4ade80;
+        --bad: #f87171;
+        --radius: 16px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(900px 420px at 10% -10%, rgba(108, 140, 255, 0.14), transparent 70%),
+          radial-gradient(700px 380px at 100% 0%, rgba(160, 107, 255, 0.1), transparent 70%);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      h1,
+      h2 {
+        font-family: "Sora", "Inter", sans-serif;
+        margin: 0;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 0;
+      }
+      a {
+        color: var(--brand-hi);
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .small {
+        font-size: 0.82rem;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      :focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 1px solid var(--line-2);
+        background: var(--card);
+        color: var(--text);
+        padding: 9px 14px;
+        border-radius: 10px;
+        font-size: 0.88rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+        white-space: nowrap;
+      }
+      .btn:hover {
+        border-color: rgba(108, 140, 255, 0.55);
+      }
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+      .btn.primary {
+        background: var(--grad);
+        border: 0;
+        color: #fff;
+        font-weight: 600;
+        padding: 12px 16px;
+      }
+      .btn.wide {
+        width: 100%;
+        margin-top: 12px;
+      }
+      .spin .bi-arrow-clockwise {
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      input[type="password"],
+      input[type="search"],
+      select {
+        width: 100%;
+        background: var(--bg-soft);
+        border: 1px solid var(--line-2);
+        color: var(--text);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 0.9rem;
+      }
+      .check {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        font-size: 0.88rem;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .check input {
+        accent-color: var(--brand);
+        width: 16px;
+        height: 16px;
+        margin: 0;
+      }
+      .error {
+        color: var(--bad);
+        font-size: 0.88rem;
+      }
+
+      /* ---------- Login ---------- */
+      .login {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      .login-card {
+        width: 100%;
+        max-width: 380px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 30px 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+      }
+      .login-mark {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        background: var(--grad);
+        display: grid;
+        place-items: center;
+        font-size: 1.3rem;
+        color: #fff;
+      }
+      .login-card h1 {
+        font-size: 1.35rem;
+      }
+      .login-card label[for] {
+        font-size: 0.85rem;
+        font-weight: 500;
+        margin-bottom: -6px;
+      }
+      .login-card .error:empty {
+        display: none;
+      }
+
+      /* ---------- Layout ---------- */
+      .page {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 22px 16px 48px;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .top-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+      .top-title .login-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        font-size: 1.05rem;
+        flex: none;
+      }
+      .top h1 {
+        font-size: 1.3rem;
+      }
+      .top-actions {
+        display: flex;
+        gap: 8px;
+      }
+      @media (max-width: 560px) {
+        .top-actions .btn span {
+          display: none;
+        }
+        .top-actions .btn {
+          padding: 9px 11px;
+        }
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .seg {
+        display: inline-flex;
+        background: var(--bg-soft);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 4px;
+        gap: 2px;
+      }
+      .seg button {
+        background: none;
+        border: 0;
+        color: var(--muted);
+        font-size: 0.86rem;
+        font-weight: 500;
+        padding: 7px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--card-2);
+        color: var(--text);
+        box-shadow: inset 0 0 0 1px var(--line-2);
+      }
+      .banner {
+        background: rgba(248, 113, 113, 0.08);
+        border: 1px solid rgba(248, 113, 113, 0.3);
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px;
+        margin-bottom: 12px;
+      }
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 14px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .card-head h2 {
+        font-size: 1rem;
+        font-weight: 600;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .grid2 .card {
+        margin-bottom: 0;
+      }
+      @media (max-width: 860px) {
+        .grid2 {
+          grid-template-columns: 1fr;
+        }
+      }
+      .welcome {
+        border-color: rgba(108, 140, 255, 0.35);
+        background: linear-gradient(180deg, rgba(108, 140, 255, 0.08), transparent), var(--card);
+      }
+      .welcome h2 {
+        margin-bottom: 6px;
+      }
+
+      /* ---------- Stat tiles ---------- */
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      @media (max-width: 860px) {
+        .kpis {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .tile {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 16px;
+        min-width: 0;
+      }
+      .tile .label {
+        font-size: 0.82rem;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .tile .value {
+        font-family: "Sora", sans-serif;
+        font-weight: 600;
+        font-size: 1.85rem;
+        line-height: 1.15;
+        margin: 8px 0 4px;
+      }
+      .tile .sub {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .delta {
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+      }
+      .delta.up {
+        color: var(--good);
+      }
+      .delta.down {
+        color: var(--bad);
+      }
+
+      /* ---------- Column chart ---------- */
+      .chart {
+        padding: 18px 0 0 30px;
+      }
+      .plot {
+        position: relative;
+        height: 170px;
+      }
+      .gridline {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 0;
+        border-top: 1px solid var(--line);
+      }
+      .gridline span {
+        position: absolute;
+        right: calc(100% + 8px);
+        top: -0.55em;
+        font-size: 0.72rem;
+        line-height: 1;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .cols {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: stretch;
+        gap: 2px;
+      }
+      .col {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        cursor: default;
+        border-radius: 6px;
+      }
+      .col i {
+        display: block;
+        width: 100%;
+        max-width: 24px;
+        background: var(--brand);
+        border-radius: 4px 4px 0 0;
+        transition: background 0.15s;
+      }
+      .col:hover i,
+      .col:focus-visible i,
+      .col.on i {
+        background: var(--brand-hi);
+      }
+      .col:hover,
+      .col.on {
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .col .cap {
+        font-size: 0.72rem;
+        margin-bottom: 4px;
+        font-variant-numeric: tabular-nums;
+      }
+      .xlabels {
+        display: flex;
+        gap: 2px;
+        margin-top: 8px;
+        height: 1.2em;
+      }
+      .xlabels span {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        justify-content: center;
+        font-size: 0.72rem;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .tip {
+        position: fixed;
+        z-index: 50;
+        pointer-events: none;
+        background: #0f1524;
+        border: 1px solid var(--line-2);
+        border-radius: 10px;
+        padding: 8px 11px;
+        font-size: 0.82rem;
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+        white-space: nowrap;
+        transform: translate(-50%, calc(-100% - 8px));
+      }
+      .tip b {
+        font-family: "Sora", sans-serif;
+        font-size: 0.95rem;
+      }
+
+      /* ---------- Ranked bars ---------- */
+      .bars {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .bar-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 12px;
+        align-items: center;
+        background: none;
+        border: 0;
+        color: inherit;
+        text-align: left;
+        padding: 8px 10px;
+        border-radius: 10px;
+        width: 100%;
+        cursor: pointer;
+      }
+      .bar-row:hover {
+        background: var(--bg-soft);
+      }
+      div.bar-row {
+        cursor: default;
+      }
+      div.bar-row:hover {
+        background: none;
+      }
+      .bar-name {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+        font-size: 0.9rem;
+      }
+      .bar-name > span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .bar-name small {
+        color: var(--muted);
+        margin-left: 4px;
+      }
+      .bar-name i {
+        color: var(--muted);
+        width: 18px;
+        text-align: center;
+        flex: none;
+      }
+      .bar-val {
+        font-size: 0.88rem;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+      }
+      .bar-val small {
+        color: var(--muted);
+        margin-left: 6px;
+        display: inline-block;
+        min-width: 2.6em;
+      }
+      .bar-fill {
+        grid-column: 1 / -1;
+        display: block;
+        height: 8px;
+        background: var(--brand);
+        border-radius: 0 4px 4px 0;
+        min-width: 3px;
+      }
+
+      /* ---------- Visit list ---------- */
+      .list-filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .list-filters select {
+        width: auto;
+        min-width: 150px;
+      }
+      .list-filters input {
+        width: 230px;
+      }
+      @media (max-width: 600px) {
+        .list-filters {
+          width: 100%;
+        }
+        .list-filters select,
+        .list-filters input {
+          flex: 1 1 140px;
+          width: auto;
+          min-width: 0;
+        }
+      }
+      .chip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        background: rgba(108, 140, 255, 0.1);
+        border: 1px solid rgba(108, 140, 255, 0.3);
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        font-size: 0.88rem;
+      }
+      .chip .btn {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+      }
+      .vhead,
+      .visit {
+        display: grid;
+        grid-template-columns: 104px minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr) 96px;
+        grid-template-areas: "when who src loc dev eng";
+        gap: 14px;
+        align-items: center;
+      }
+      .vhead {
+        padding: 0 10px 10px;
+        font-size: 0.72rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        border-bottom: 1px solid var(--line);
+      }
+      .visit {
+        padding: 12px 10px;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+      .visit:last-child {
+        border-bottom: 0;
+      }
+      .c-when {
+        grid-area: when;
+      }
+      .c-who {
+        grid-area: who;
+        min-width: 0;
+      }
+      .c-src {
+        grid-area: src;
+      }
+      .c-loc {
+        grid-area: loc;
+      }
+      .c-dev {
+        grid-area: dev;
+      }
+      .c-eng {
+        grid-area: eng;
+      }
+      .cell {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+      .cell .main {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+      }
+      .cell .main > span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .cell small {
+        color: var(--muted);
+        font-size: 0.78rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .cell .bi {
+        color: var(--muted);
+        flex: none;
+      }
+      .who {
+        background: none;
+        border: 0;
+        padding: 0;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+        border-radius: 8px;
+      }
+      .who:hover .who-name {
+        color: var(--brand-hi);
+      }
+      .who .cell {
+        flex: 1;
+      }
+      .who-name {
+        font-weight: 600;
+      }
+      .avatar {
+        flex: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--card-2);
+        border: 1px solid var(--line-2);
+        color: var(--muted);
+        font-family: "Sora", sans-serif;
+        font-weight: 600;
+        font-size: 0.75rem;
+      }
+      .avatar.known {
+        background: var(--grad);
+        border: 0;
+        color: #fff;
+      }
+      .badge {
+        flex: none;
+        font-size: 0.68rem;
+        font-weight: 600;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: rgba(108, 140, 255, 0.16);
+        color: #c3cfff;
+      }
+      .empty {
+        padding: 28px 10px;
+        text-align: center;
+        color: var(--muted);
+      }
+      @media (max-width: 860px) {
+        .vhead {
+          display: none;
+        }
+        .visit {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          grid-template-areas:
+            "who when"
+            "src loc"
+            "dev eng";
+          gap: 12px 14px;
+          padding: 14px 2px;
+        }
+        .c-when {
+          align-items: flex-end;
+          text-align: right;
+        }
+      }
+
+      /* ---------- Tracking links ---------- */
+      .links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 14px 0 16px;
+      }
+      @media (max-width: 700px) {
+        .links {
+          grid-template-columns: 1fr;
+        }
+      }
+      .link-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--bg-soft);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 7px 7px 7px 12px;
+        min-width: 0;
+      }
+      .link-row > .bi {
+        color: var(--muted);
+      }
+      .link-row code {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+        font-size: 0.82rem;
+      }
+      .link-row .btn {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+      }
+      .foot {
+        margin-top: 18px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ---------- Login ---------- -->
+    <main class="login" id="login" hidden>
+      <form class="login-card" id="loginForm">
+        <div class="login-mark"><i class="bi bi-shield-lock"></i></div>
+        <div>
+          <h1>Visitor dashboard</h1>
+          <p class="muted small">Sign in with your admin password.</p>
+        </div>
+        <label for="pw">Password</label>
+        <input id="pw" type="password" autocomplete="current-password" required />
+        <label class="check"><input type="checkbox" id="remember" checked /> Keep me signed in on this device</label>
+        <button class="btn primary" type="submit" id="loginBtn">Sign in</button>
+        <p class="error" id="loginError" role="alert"></p>
+      </form>
+    </main>
+
+    <!-- ---------- Dashboard ---------- -->
+    <div class="page" id="app" hidden>
+      <header class="top">
+        <div class="top-title">
+          <div class="login-mark"><i class="bi bi-people"></i></div>
+          <div>
+            <h1>Visitors</h1>
+            <p class="muted small" id="updated">Loading…</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <a class="btn" href="/" target="_blank" rel="noopener" title="Open portfolio"><i class="bi bi-box-arrow-up-right"></i><span>Site</span></a>
+          <button class="btn" id="refreshBtn" type="button"><i class="bi bi-arrow-clockwise"></i><span>Refresh</span></button>
+          <button class="btn" id="logoutBtn" type="button"><i class="bi bi-box-arrow-right"></i><span>Sign out</span></button>
+        </div>
+      </header>
+
+      <div class="banner" id="appError" role="alert" hidden>
+        <i class="bi bi-exclamation-triangle error"></i>
+        <span class="error" id="appErrorText"></span>
+      </div>
+
+      <section class="card welcome" id="welcome" hidden>
+        <h2>No visits yet</h2>
+        <p class="muted">
+          Put your tracking link in your Instagram bio (it's at the bottom of this page). Every time someone opens it, the
+          visit shows up here: where they came from, their city, their device and how long they stayed.
+        </p>
+      </section>
+
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Date range" id="rangeSeg">
+          <button type="button" data-range="today" aria-pressed="false">Today</button>
+          <button type="button" data-range="7d" aria-pressed="true">7 days</button>
+          <button type="button" data-range="30d" aria-pressed="false">30 days</button>
+          <button type="button" data-range="all" aria-pressed="false">All</button>
+        </div>
+      </div>
+
+      <section class="kpis" id="kpis" aria-label="Summary"></section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 id="chartTitle">Visits per day</h2>
+          <span class="muted small" id="chartSub"></span>
+        </div>
+        <div class="chart" id="chart"></div>
+      </section>
+
+      <div class="grid2">
+        <section class="card">
+          <div class="card-head">
+            <h2>Where they came from</h2>
+            <span class="muted small">Tap a source to see its visits</span>
+          </div>
+          <div class="bars" id="sources"></div>
+        </section>
+        <section class="card">
+          <div class="card-head">
+            <h2>Top locations</h2>
+            <span class="muted small">Approximate, from IP</span>
+          </div>
+          <div class="bars" id="places"></div>
+        </section>
+      </div>
+
+      <section class="card" id="listCard">
+        <div class="card-head">
+          <h2>Visits</h2>
+          <div class="list-filters">
+            <select id="sourceFilter" aria-label="Filter by source"></select>
+            <input id="search" type="search" placeholder="Search name, city, phone…" aria-label="Search visits" />
+          </div>
+        </div>
+        <div class="chip" id="visitorChip" hidden></div>
+        <div class="vhead" aria-hidden="true">
+          <span>When</span><span>Visitor</span><span>Source</span><span>Location</span><span>Device</span><span>Time on page</span>
+        </div>
+        <div id="list"></div>
+        <button class="btn wide" id="moreBtn" type="button" hidden>Show more</button>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>Your tracking links</h2></div>
+        <p class="muted small">
+          Use a different link on each platform. The <code>?ref=</code> part tells this dashboard exactly where the visitor
+          clicked, even if they open the link in another browser. It is removed from the address bar after the page loads.
+        </p>
+        <div class="links" id="links"></div>
+        <label class="check"><input type="checkbox" id="notrack" /> Don't count my own visits from this device</label>
+      </section>
+
+      <p class="foot muted small" id="foot"></p>
+    </div>
+
+    <div class="tip" id="tip" role="tooltip" hidden></div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const API = "/api/admin/visits";
+        const PAGE = 40;
+        const DAY = 86400000;
+        const $ = (sel) => document.querySelector(sel);
+        const esc = (s) =>
+          String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+        const store = {
+          get(kind, key) {
+            try {
+              return window[kind].getItem(key);
+            } catch (e) {
+              return null;
+            }
+          },
+          set(kind, key, value) {
+            try {
+              window[kind].setItem(key, value);
+            } catch (e) {}
+          },
+          remove(kind, key) {
+            try {
+              window[kind].removeItem(key);
+            } catch (e) {}
+          },
+        };
+        const getToken = () => store.get("localStorage", "vf_admin") || store.get("sessionStorage", "vf_admin") || "";
+        const clearToken = () => {
+          store.remove("localStorage", "vf_admin");
+          store.remove("sessionStorage", "vf_admin");
+        };
+        const saveToken = (t, remember) => {
+          clearToken();
+          store.set(remember ? "localStorage" : "sessionStorage", "vf_admin", t);
+        };
+
+        const state = { data: null, loadedAt: 0, range: "7d", source: "", q: "", vid: "", shown: PAGE, buckets: [] };
+
+        // ---------- Labels ----------
+        const SOURCES = {
+          instagram: { label: "Instagram", icon: "bi-instagram" },
+          facebook: { label: "Facebook", icon: "bi-facebook" },
+          meta: { label: "Instagram / Facebook", icon: "bi-meta" },
+          linkedin: { label: "LinkedIn", icon: "bi-linkedin" },
+          github: { label: "GitHub", icon: "bi-github" },
+          twitter: { label: "X / Twitter", icon: "bi-twitter-x" },
+          tiktok: { label: "TikTok", icon: "bi-tiktok" },
+          snapchat: { label: "Snapchat", icon: "bi-snapchat" },
+          pinterest: { label: "Pinterest", icon: "bi-pinterest" },
+          youtube: { label: "YouTube", icon: "bi-youtube" },
+          whatsapp: { label: "WhatsApp", icon: "bi-whatsapp" },
+          google: { label: "Google search", icon: "bi-google" },
+          bing: { label: "Bing", icon: "bi-search" },
+          duckduckgo: { label: "DuckDuckGo", icon: "bi-search" },
+          cv: { label: "CV / Resume", icon: "bi-file-earmark-person" },
+          email: { label: "Email", icon: "bi-envelope" },
+          fiverr: { label: "Fiverr", icon: "bi-briefcase" },
+          upwork: { label: "Upwork", icon: "bi-briefcase" },
+          direct: { label: "Direct / unknown", icon: "bi-cursor" },
+          internal: { label: "Site navigation", icon: "bi-arrow-repeat" },
+        };
+        const srcInfo = (s) =>
+          SOURCES[s] || { label: s ? s.charAt(0).toUpperCase() + s.slice(1) : "Unknown", icon: "bi-link-45deg" };
+
+        const IPHONES = {
+          "iPhone12,1": "iPhone 11", "iPhone12,3": "iPhone 11 Pro", "iPhone12,5": "iPhone 11 Pro Max", "iPhone12,8": "iPhone SE (2nd gen)",
+          "iPhone13,1": "iPhone 12 mini", "iPhone13,2": "iPhone 12", "iPhone13,3": "iPhone 12 Pro", "iPhone13,4": "iPhone 12 Pro Max",
+          "iPhone14,4": "iPhone 13 mini", "iPhone14,5": "iPhone 13", "iPhone14,2": "iPhone 13 Pro", "iPhone14,3": "iPhone 13 Pro Max",
+          "iPhone14,6": "iPhone SE (3rd gen)", "iPhone14,7": "iPhone 14", "iPhone14,8": "iPhone 14 Plus",
+          "iPhone15,2": "iPhone 14 Pro", "iPhone15,3": "iPhone 14 Pro Max", "iPhone15,4": "iPhone 15", "iPhone15,5": "iPhone 15 Plus",
+          "iPhone16,1": "iPhone 15 Pro", "iPhone16,2": "iPhone 15 Pro Max",
+          "iPhone17,1": "iPhone 16 Pro", "iPhone17,2": "iPhone 16 Pro Max", "iPhone17,3": "iPhone 16", "iPhone17,4": "iPhone 16 Plus", "iPhone17,5": "iPhone 16e",
+        };
+        const DEVICE_ICON = { mobile: "bi-phone", tablet: "bi-tablet", desktop: "bi-laptop" };
+        const deviceName = (v) =>
+          v.model ? IPHONES[v.model] || v.model : v.device === "desktop" ? "Computer" : v.device === "tablet" ? "Tablet" : "Phone";
+
+        let regionNames = null;
+        try {
+          regionNames = new Intl.DisplayNames(["en"], { type: "region" });
+        } catch (e) {}
+        const countryName = (code) => {
+          if (!code) return "";
+          try {
+            return (regionNames && regionNames.of(code)) || code;
+          } catch (e) {
+            return code;
+          }
+        };
+        const flag = (code) =>
+          /^[A-Z]{2}$/.test(code || "") ? String.fromCodePoint(...[...code].map((c) => 0x1f1a5 + c.charCodeAt(0))) : "";
+
+        const hostOf = (url) => {
+          try {
+            return new URL(url).hostname.replace(/^www\./, "");
+          } catch (e) {
+            return "";
+          }
+        };
+        const viaText = (v) => {
+          let t = "";
+          if (v.via === "link") t = v.source === "meta" ? "Meta link" : "tracking link";
+          else if (v.via === "app") t = "in-app browser";
+          else if (v.via === "referrer") t = hostOf(v.ref) || "referrer";
+          else t = "no referrer";
+          return v.campaign ? t + " · " + v.campaign : t;
+        };
+
+        // ---------- Formatting ----------
+        const nf = new Intl.NumberFormat();
+        const cf = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 });
+        const num = (n) => (n >= 10000 ? cf.format(n) : nf.format(n));
+        const fTime = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" });
+        const fDay = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" });
+        const fWeekday = new Intl.DateTimeFormat(undefined, { weekday: "short" });
+        const fLong = new Intl.DateTimeFormat(undefined, { weekday: "short", day: "numeric", month: "short" });
+        const fFull = new Intl.DateTimeFormat(undefined, {
+          weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit",
+        });
+        const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+        const pad = (n) => String(n).padStart(2, "0");
+
+        function relTime(ts) {
+          const s = (Date.now() - ts) / 1000;
+          if (s < 45) return "just now";
+          if (s < 3600) return Math.max(1, Math.round(s / 60)) + " min ago";
+          const today = startOfDay(new Date()).getTime();
+          if (ts >= today) return Math.floor(s / 3600) + " h ago";
+          if (ts >= today - DAY) return "Yesterday";
+          return fDay.format(ts);
+        }
+        function duration(sec) {
+          if (!sec) return "—";
+          if (sec < 60) return sec + "s";
+          if (sec < 3600) return Math.floor(sec / 60) + "m " + (sec % 60) + "s";
+          return Math.floor(sec / 3600) + "h " + Math.floor((sec % 3600) / 60) + "m";
+        }
+        function ordinal(n) {
+          const s = ["th", "st", "nd", "rd"];
+          const v = n % 100;
+          return n + (s[(v - 20) % 10] || s[v] || s[0]);
+        }
+        const initials = (name) =>
+          name
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map((w) => w[0].toUpperCase())
+            .join("");
+
+        // ---------- Data ----------
+        async function fetchVisits(token) {
+          const res = await fetch(API + "?limit=500", { headers: { Authorization: "Bearer " + token }, cache: "no-store" });
+          let body = null;
+          try {
+            body = await res.json();
+          } catch (e) {}
+          if (!res.ok) {
+            const err = new Error((body && body.error) || "Request failed (" + res.status + ").");
+            err.status = res.status;
+            throw err;
+          }
+          return body;
+        }
+
+        function prepare(data) {
+          data.visits = data.visits || [];
+          data.visitors = data.visitors || {};
+          // Visits arrive newest first, so the i-th one seen for a visitor is their (count - i)-th visit.
+          const seen = {};
+          for (const v of data.visits) {
+            const i = seen[v.vid] || 0;
+            seen[v.vid] = i + 1;
+            const total = (data.visitors[v.vid] && data.visitors[v.vid].count) || 0;
+            v.n = Math.max(1, total - i);
+          }
+          const allLoaded = data.visits.length >= data.total;
+          const oldest = data.visits.length ? data.visits[data.visits.length - 1].ts : Date.now();
+          data.coveredFrom = allLoaded ? 0 : oldest;
+          return data;
+        }
+
+        function bounds(range) {
+          const now = Date.now();
+          const days = { today: 1, "7d": 7, "30d": 30 }[range] || 0;
+          if (!days) return { start: 0, end: now, days: 0 };
+          return { start: addDays(startOfDay(new Date()), -(days - 1)).getTime(), end: now, days };
+        }
+        const inWindow = (list, start, end) => list.filter((v) => v.ts >= start && v.ts <= end);
+
+        // ---------- Render: stat tiles ----------
+        function tile(icon, label, value, sub) {
+          return (
+            '<div class="tile"><div class="label"><i class="bi ' + icon + '" aria-hidden="true"></i>' + esc(label) +
+            '</div><div class="value">' + value + '</div><div class="sub">' + sub + "</div></div>"
+          );
+        }
+
+        function renderKpis(list, b) {
+          const { visitors, coveredFrom } = state.data;
+          const count = list.length;
+
+          let visitsSub = state.range === "all" ? "in the last 90 days" : "&nbsp;";
+          if (b.days) {
+            const shift = b.days * DAY;
+            const prevStart = b.start - shift;
+            if (prevStart >= coveredFrom) {
+              const prev = inWindow(state.data.visits, prevStart, b.end - shift).length;
+              const vs = { today: "yesterday, same time", "7d": "previous 7 days", "30d": "previous 30 days" }[state.range];
+              if (!prev && !count) visitsSub = "Same as " + vs;
+              else if (!prev) visitsSub = '<span class="delta up"><i class="bi bi-arrow-up-short"></i>New</span> vs ' + vs;
+              else {
+                const pct = Math.round(((count - prev) / prev) * 100);
+                const cls = pct > 0 ? "up" : pct < 0 ? "down" : "";
+                const icon = pct > 0 ? "bi-arrow-up-short" : pct < 0 ? "bi-arrow-down-short" : "bi-dash";
+                const txt = (pct > 0 ? "+" : pct < 0 ? "−" : "") + Math.abs(pct) + "%";
+                visitsSub = '<span class="delta ' + cls + '"><i class="bi ' + icon + '"></i>' + txt + "</span> vs " + vs;
+              }
+            }
+          }
+
+          const vids = [...new Set(list.map((v) => v.vid))];
+          const returning = vids.filter((id) => visitors[id] && visitors[id].count > 1).length;
+          const ig = list.filter((v) => v.source === "instagram").length;
+          const timed = list.filter((v) => v.duration > 0);
+          const avgDur = timed.length ? Math.round(timed.reduce((a, v) => a + v.duration, 0) / timed.length) : 0;
+          const avgScroll = timed.length ? Math.round(timed.reduce((a, v) => a + v.scroll, 0) / timed.length) : 0;
+
+          $("#kpis").innerHTML =
+            tile("bi-eye", "Visits", num(count), visitsSub) +
+            tile("bi-person", "Unique visitors", num(vids.length), returning ? num(returning) + " came back more than once" : "&nbsp;") +
+            tile("bi-instagram", "From Instagram", num(ig), count ? Math.round((ig / count) * 100) + "% of visits" : "&nbsp;") +
+            tile("bi-stopwatch", "Avg. time on page", duration(avgDur), timed.length ? "Avg. scroll " + avgScroll + "%" : "&nbsp;");
+        }
+
+        // ---------- Render: column chart ----------
+        function niceTop(v) {
+          if (v <= 4) return 4;
+          const p = Math.pow(10, Math.floor(Math.log10(v)));
+          for (const m of [1, 2, 4, 6, 8, 10]) if (m * p >= v) return m * p;
+          return 10 * p;
+        }
+
+        function makeBuckets(range, list) {
+          const now = new Date();
+          if (range === "today") {
+            const items = [];
+            for (let h = 0; h < 24; h++) {
+              const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h).getTime();
+              items.push({ start, end: start + 3600000, count: 0, short: pad(h), tip: pad(h) + ":00–" + pad((h + 1) % 24) + ":00" });
+            }
+            for (const v of list) {
+              const it = items[new Date(v.ts).getHours()];
+              if (it && v.ts >= it.start) it.count++;
+            }
+            return { items, every: 6, title: "Visits per hour", sub: "Today" };
+          }
+
+          const today = startOfDay(now);
+          let days = { "7d": 7, "30d": 30 }[range];
+          if (!days) {
+            const oldest = list.length ? startOfDay(new Date(list[list.length - 1].ts)) : today;
+            days = Math.max(7, Math.round((today - oldest) / DAY) + 1);
+          }
+          const step = days > 45 ? 7 : 1;
+          const n = Math.ceil(days / step);
+          const first = addDays(today, -(n * step - 1));
+          const items = [];
+          for (let i = 0; i < n; i++) {
+            const s = addDays(first, i * step);
+            const e = addDays(s, step);
+            const last = addDays(e, -1);
+            items.push({
+              start: s.getTime(),
+              end: e.getTime(),
+              count: 0,
+              short: step === 1 && n <= 7 ? fWeekday.format(s) : fDay.format(s),
+              tip: step === 1 ? fLong.format(s) : fDay.format(s) + " – " + fDay.format(last),
+            });
+          }
+          let j = 0;
+          const asc = list.slice().sort((a, b) => a.ts - b.ts);
+          for (const v of asc) {
+            while (j < items.length && v.ts >= items[j].end) j++;
+            if (j < items.length && v.ts >= items[j].start) items[j].count++;
+          }
+          return {
+            items,
+            every: n <= 7 ? 1 : n <= 14 ? 2 : 7,
+            title: step === 1 ? "Visits per day" : "Visits per week",
+            sub: step === 1 ? "Last " + n + " days" : "Last " + n + " weeks",
+          };
+        }
+
+        function renderChart(list) {
+          const { items, every, title, sub } = makeBuckets(state.range, list);
+          state.buckets = items;
+          $("#chartTitle").textContent = title;
+          $("#chartSub").textContent = sub;
+
+          const max = Math.max(0, ...items.map((b) => b.count));
+          const top = niceTop(max);
+          let peak = -1;
+          items.forEach((b, i) => {
+            if (b.count > 0 && b.count === max) peak = i;
+          });
+
+          const grid = [0, top / 2, top]
+            .map((t) => '<div class="gridline" style="bottom:' + (t / top) * 100 + '%"><span>' + num(t) + "</span></div>")
+            .join("");
+          const cols = items
+            .map((b, i) => {
+              const h = (b.count / top) * 100;
+              const cap = i === peak ? '<span class="cap">' + num(b.count) + "</span>" : "";
+              return (
+                '<div class="col" tabindex="0" data-i="' + i + '" aria-label="' + esc(b.tip + ": " + b.count + " visits") + '">' +
+                cap + '<i style="height:' + h + '%"></i></div>'
+              );
+            })
+            .join("");
+          const last = items.length - 1;
+          const labels = items
+            .map((b, i) => "<span>" + ((last - i) % every === 0 ? esc(b.short) : "") + "</span>")
+            .join("");
+
+          $("#chart").innerHTML =
+            '<div class="plot" role="group" aria-label="' + esc(title + ", " + sub) + '">' + grid +
+            '<div class="cols">' + cols + "</div></div>" + '<div class="xlabels" aria-hidden="true">' + labels + "</div>";
+        }
+
+        const tipEl = $("#tip");
+        function showColTip(col) {
+          const b = state.buckets[Number(col.dataset.i)];
+          if (!b) return;
+          document.querySelectorAll(".col.on").forEach((c) => c.classList.remove("on"));
+          col.classList.add("on");
+          tipEl.innerHTML = esc(b.tip) + "<br /><b>" + num(b.count) + "</b> visit" + (b.count === 1 ? "" : "s");
+          tipEl.hidden = false;
+          const r = col.getBoundingClientRect();
+          const bar = col.querySelector("i").getBoundingClientRect();
+          const w = tipEl.offsetWidth;
+          const x = Math.min(window.innerWidth - w / 2 - 8, Math.max(w / 2 + 8, r.left + r.width / 2));
+          const y = Math.max(tipEl.offsetHeight + 16, Math.min(bar.top, r.bottom - 4));
+          tipEl.style.left = x + "px";
+          tipEl.style.top = y + "px";
+        }
+        function hideTip() {
+          tipEl.hidden = true;
+          document.querySelectorAll(".col.on").forEach((c) => c.classList.remove("on"));
+        }
+        const chartEl = $("#chart");
+        chartEl.addEventListener("pointerover", (e) => {
+          const col = e.target.closest(".col");
+          if (col) showColTip(col);
+        });
+        chartEl.addEventListener("pointerleave", (e) => {
+          if (e.pointerType === "mouse") hideTip();
+        });
+        chartEl.addEventListener("focusin", (e) => {
+          const col = e.target.closest(".col");
+          if (col) showColTip(col);
+        });
+        chartEl.addEventListener("focusout", hideTip);
+        document.addEventListener("pointerdown", (e) => {
+          if (!e.target.closest(".col")) hideTip();
+        });
+        window.addEventListener("scroll", hideTip, { passive: true });
+
+        // ---------- Render: ranked bars ----------
+        function rankedRows(entries, total, max, rowHtml) {
+          if (!entries.length) return '<p class="empty">No visits in this period.</p>';
+          return entries.map(([key, n]) => rowHtml(key, n, (n / max) * 100, Math.round((n / total) * 100))).join("");
+        }
+
+        function renderSources(list) {
+          const counts = {};
+          for (const v of list) counts[v.source || "direct"] = (counts[v.source || "direct"] || 0) + 1;
+          let entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+          if (entries.length > 8) {
+            const rest = entries.slice(7).reduce((a, e) => a + e[1], 0);
+            entries = entries.slice(0, 7).concat([["__other", rest]]);
+          }
+          const max = entries.length ? Math.max(...entries.map((e) => e[1])) : 1;
+          $("#sources").innerHTML = rankedRows(entries, list.length, max, (key, n, w, pct) => {
+            const info = key === "__other" ? { label: "Other", icon: "bi-three-dots" } : srcInfo(key);
+            const tag = key === "__other" ? "div" : "button";
+            return (
+              "<" + tag + ' class="bar-row"' + (tag === "button" ? ' type="button" data-source="' + esc(key) + '"' : "") + ">" +
+              '<span class="bar-name"><i class="bi ' + info.icon + '" aria-hidden="true"></i><span>' + esc(info.label) + "</span></span>" +
+              '<span class="bar-val">' + num(n) + "<small>" + pct + "%</small></span>" +
+              '<span class="bar-fill" style="width:' + w + '%"></span></' + tag + ">"
+            );
+          });
+        }
+
+        function renderPlaces(list) {
+          const counts = {};
+          for (const v of list) {
+            const key = (v.city || "") + "|" + (v.country || "");
+            counts[key] = (counts[key] || 0) + 1;
+          }
+          const entries = Object.entries(counts)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 8);
+          const max = entries.length ? entries[0][1] : 1;
+          $("#places").innerHTML = rankedRows(entries, list.length, max, (key, n, w, pct) => {
+            const [city, cc] = key.split("|");
+            const name = city || countryName(cc) || "Unknown";
+            const extra = city && cc ? "<small>" + esc(countryName(cc)) + "</small>" : "";
+            const icon = flag(cc) ? '<i aria-hidden="true">' + flag(cc) + "</i>" : '<i class="bi bi-geo-alt" aria-hidden="true"></i>';
+            return (
+              '<div class="bar-row"><span class="bar-name">' + icon + "<span>" + esc(name) + extra + "</span></span>" +
+              '<span class="bar-val">' + num(n) + "<small>" + pct + "%</small></span>" +
+              '<span class="bar-fill" style="width:' + w + '%"></span></div>'
+            );
+          });
+        }
+
+        // ---------- Render: visit list ----------
+        function visitorLabel(vid) {
+          const p = state.data.visitors[vid] || {};
+          return p.name || "Visitor " + String(vid || "").slice(0, 6);
+        }
+
+        function visitRow(v) {
+          const p = state.data.visitors[v.vid] || {};
+          const known = Boolean(p.name);
+          const avatar = known
+            ? '<span class="avatar known">' + esc(initials(p.name)) + "</span>"
+            : '<span class="avatar"><i class="bi bi-person"></i></span>';
+          const visitNote = v.n > 1 ? ordinal(v.n) + " visit" : "First visit";
+          const whoSub = known && p.email ? esc(p.email) + " · " + visitNote : visitNote;
+          const src = srcInfo(v.source);
+          const place = v.city || countryName(v.country) || "Unknown";
+          const placeSub = v.city ? countryName(v.country) : v.tz || "";
+          const fl = flag(v.country);
+
+          return (
+            '<article class="visit">' +
+            '<div class="cell c-when" title="' + esc(fFull.format(v.ts)) + '"><span>' + esc(relTime(v.ts)) + "</span><small>" +
+            esc(fDay.format(v.ts) + ", " + fTime.format(v.ts)) + "</small></div>" +
+            '<div class="c-who"><button class="who" type="button" data-vid="' + esc(v.vid) + '" title="Show all visits from this visitor">' +
+            avatar + '<span class="cell"><span class="main"><span class="who-name">' + esc(visitorLabel(v.vid)) + "</span>" +
+            (v.n === 1 ? '<span class="badge">New</span>' : "") + "</span><small>" + whoSub + "</small></span></button></div>" +
+            '<div class="cell c-src"><span class="main"><i class="bi ' + src.icon + '" aria-hidden="true"></i><span>' + esc(src.label) +
+            "</span></span><small>" + esc(viaText(v)) + "</small></div>" +
+            '<div class="cell c-loc"><span class="main">' + (fl ? "<i>" + fl + "</i>" : '<i class="bi bi-geo-alt"></i>') +
+            "<span>" + esc(place) + "</span></span><small>" + esc(placeSub) + "</small></div>" +
+            '<div class="cell c-dev"><span class="main"><i class="bi ' + (DEVICE_ICON[v.device] || "bi-display") + '" aria-hidden="true"></i><span title="' +
+            esc(v.model) + '">' + esc(deviceName(v)) + "</span></span><small>" + esc([v.os, v.browser].filter(Boolean).join(" · ")) + "</small></div>" +
+            '<div class="cell c-eng"><span class="main"><span>' + esc(duration(v.duration)) + "</span></span><small>" +
+            (v.scroll ? "Scrolled " + v.scroll + "%" : "&nbsp;") + "</small></div>" +
+            "</article>"
+          );
+        }
+
+        function filteredList(rangeList) {
+          let list = state.vid ? state.data.visits.filter((v) => v.vid === state.vid) : rangeList;
+          if (state.source) list = list.filter((v) => (v.source || "direct") === state.source);
+          const q = state.q.trim().toLowerCase();
+          if (q) {
+            list = list.filter((v) => {
+              const p = state.data.visitors[v.vid] || {};
+              return [p.name, p.email, v.vid, v.city, v.region, countryName(v.country), v.os, v.browser, deviceName(v), v.model, srcInfo(v.source).label, v.ref, v.campaign]
+                .join(" ")
+                .toLowerCase()
+                .includes(q);
+            });
+          }
+          return list;
+        }
+
+        function renderSourceFilter() {
+          const counts = {};
+          for (const v of state.data.visits) counts[v.source || "direct"] = (counts[v.source || "direct"] || 0) + 1;
+          const opts = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+          if (state.source && !counts[state.source]) opts.push([state.source, 0]);
+          $("#sourceFilter").innerHTML =
+            '<option value="">All sources</option>' +
+            opts.map(([k]) => '<option value="' + esc(k) + '">' + esc(srcInfo(k).label) + "</option>").join("");
+          $("#sourceFilter").value = state.source;
+        }
+
+        function renderList(rangeList) {
+          const list = filteredList(rangeList);
+          const chip = $("#visitorChip");
+          if (state.vid) {
+            const p = state.data.visitors[state.vid] || {};
+            const bits = [p.count ? num(p.count) + " visit" + (p.count === 1 ? "" : "s") + " in total" : "", p.first ? "first seen " + fDay.format(p.first) : ""]
+              .filter(Boolean)
+              .join(" · ");
+            chip.innerHTML =
+              '<span><i class="bi bi-person"></i> <b>' + esc(visitorLabel(state.vid)) + "</b>" +
+              (p.email ? ' · <a href="mailto:' + esc(p.email) + '">' + esc(p.email) + "</a>" : "") +
+              (bits ? ' <span class="muted">· ' + esc(bits) + "</span>" : "") +
+              '</span><button class="btn" type="button" id="clearVisitor"><i class="bi bi-x-lg"></i>Show everyone</button>';
+            chip.hidden = false;
+          } else chip.hidden = true;
+
+          const shown = list.slice(0, state.shown);
+          $("#list").innerHTML = shown.length ? shown.map(visitRow).join("") : '<p class="empty">No visits match these filters.</p>';
+          const more = $("#moreBtn");
+          more.hidden = list.length <= state.shown;
+          more.textContent = "Show more (" + num(list.length - shown.length) + " left)";
+        }
+
+        // ---------- Render: everything ----------
+        function render() {
+          if (!state.data) return;
+          const b = bounds(state.range);
+          const rangeList = inWindow(state.data.visits, b.start, b.end);
+
+          document.querySelectorAll("#rangeSeg button").forEach((btn) =>
+            btn.setAttribute("aria-pressed", String(btn.dataset.range === state.range))
+          );
+          $("#welcome").hidden = state.data.total > 0;
+          $("#updated").textContent = "Updated " + fTime.format(state.loadedAt);
+          renderKpis(rangeList, b);
+          renderChart(rangeList);
+          renderSources(rangeList);
+          renderPlaces(rangeList);
+          renderSourceFilter();
+          renderList(rangeList);
+
+          const d = state.data;
+          $("#foot").textContent =
+            "Showing the latest " + num(d.visits.length) + " of " + num(d.total) + " visits (kept for 90 days). " +
+            "Location is approximate. Instagram doesn't share usernames with websites, so visitors are anonymous " +
+            "unless they send you a message through the contact form.";
+        }
+
+        function renderLinks() {
+          const tags = [
+            ["instagram", "bi-instagram"],
+            ["linkedin", "bi-linkedin"],
+            ["github", "bi-github"],
+            ["whatsapp", "bi-whatsapp"],
+            ["facebook", "bi-facebook"],
+            ["cv", "bi-file-earmark-person"],
+          ];
+          const base = location.origin + "/?ref=";
+          $("#links").innerHTML = tags
+            .map(
+              ([t, icon]) =>
+                '<div class="link-row"><i class="bi ' + icon + '" aria-hidden="true"></i><code>' + esc(base + t) +
+                '</code><button class="btn" type="button" data-copy="' + esc(base + t) + '"><i class="bi bi-clipboard"></i>Copy</button></div>'
+            )
+            .join("");
+          $("#notrack").checked = store.get("localStorage", "vf_notrack") === "1";
+        }
+
+        // ---------- Screens & loading ----------
+        function showLogin(message) {
+          $("#app").hidden = true;
+          $("#login").hidden = false;
+          $("#loginError").textContent = message || "";
+          setTimeout(() => $("#pw").focus(), 0);
+        }
+        function showApp() {
+          $("#login").hidden = true;
+          $("#app").hidden = false;
+          renderLinks();
+        }
+        function showError(message) {
+          $("#appErrorText").textContent = message;
+          $("#appError").hidden = !message;
+        }
+
+        let loading = false;
+        async function load() {
+          const token = getToken();
+          if (!token) return showLogin();
+          if (loading) return;
+          loading = true;
+          const btn = $("#refreshBtn");
+          btn.disabled = true;
+          btn.classList.add("spin");
+          try {
+            state.data = prepare(await fetchVisits(token));
+            state.loadedAt = Date.now();
+            showError("");
+            render();
+          } catch (err) {
+            if (err.status === 401) {
+              clearToken();
+              showLogin("Your session ended. Please sign in again.");
+            } else showError(err.message || "Could not load visits.");
+          } finally {
+            loading = false;
+            btn.disabled = false;
+            btn.classList.remove("spin");
+          }
+        }
+
+        // ---------- Events ----------
+        $("#loginForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const pw = $("#pw").value;
+          if (!pw) return;
+          const btn = $("#loginBtn");
+          btn.disabled = true;
+          btn.textContent = "Signing in…";
+          $("#loginError").textContent = "";
+          try {
+            const data = await fetchVisits(pw);
+            saveToken(pw, $("#remember").checked);
+            if (store.get("localStorage", "vf_notrack") === null) store.set("localStorage", "vf_notrack", "1");
+            $("#pw").value = "";
+            state.data = prepare(data);
+            state.loadedAt = Date.now();
+            showApp();
+            showError("");
+            render();
+          } catch (err) {
+            $("#loginError").textContent = err.message || "Could not sign in.";
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "Sign in";
+          }
+        });
+
+        $("#refreshBtn").addEventListener("click", load);
+        $("#logoutBtn").addEventListener("click", () => {
+          clearToken();
+          state.data = null;
+          showLogin();
+        });
+
+        $("#rangeSeg").addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-range]");
+          if (!btn) return;
+          state.range = btn.dataset.range;
+          state.shown = PAGE;
+          render();
+        });
+
+        $("#sources").addEventListener("click", (e) => {
+          const row = e.target.closest("button[data-source]");
+          if (!row) return;
+          state.source = row.dataset.source;
+          state.vid = "";
+          state.shown = PAGE;
+          render();
+          $("#listCard").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        $("#sourceFilter").addEventListener("change", (e) => {
+          state.source = e.target.value;
+          state.shown = PAGE;
+          render();
+        });
+
+        let searchTimer = 0;
+        $("#search").addEventListener("input", (e) => {
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(() => {
+            state.q = e.target.value;
+            state.shown = PAGE;
+            render();
+          }, 150);
+        });
+
+        $("#list").addEventListener("click", (e) => {
+          const who = e.target.closest("button[data-vid]");
+          if (!who) return;
+          state.vid = who.dataset.vid;
+          state.source = "";
+          state.q = "";
+          $("#search").value = "";
+          state.shown = PAGE;
+          render();
+          $("#listCard").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        $("#visitorChip").addEventListener("click", (e) => {
+          if (!e.target.closest("#clearVisitor")) return;
+          state.vid = "";
+          state.shown = PAGE;
+          render();
+        });
+
+        $("#moreBtn").addEventListener("click", () => {
+          state.shown += PAGE;
+          render();
+        });
+
+        $("#links").addEventListener("click", async (e) => {
+          const btn = e.target.closest("button[data-copy]");
+          if (!btn) return;
+          try {
+            await navigator.clipboard.writeText(btn.dataset.copy);
+            btn.innerHTML = '<i class="bi bi-check2"></i>Copied';
+          } catch (err) {
+            window.prompt("Copy this link:", btn.dataset.copy);
+          }
+          setTimeout(() => (btn.innerHTML = '<i class="bi bi-clipboard"></i>Copy'), 1600);
+        });
+
+        $("#notrack").addEventListener("change", (e) => {
+          if (e.target.checked) store.set("localStorage", "vf_notrack", "1");
+          else store.set("localStorage", "vf_notrack", "0");
+        });
+
+        // Refresh every minute while the dashboard is open and visible.
+        setInterval(() => {
+          if (document.visibilityState === "visible" && !$("#app").hidden) load();
+        }, 60000);
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible" && !$("#app").hidden && Date.now() - state.loadedAt > 60000) load();
+        });
+
+        // ---------- Start ----------
+        if (getToken()) {
+          showApp();
+          load();
+        } else showLogin();
+      })();
+    </script>
+  </body>
+</html>
