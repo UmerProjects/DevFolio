@@ -4,6 +4,9 @@
 	"version": "1.0.0",
 	"description": "Portfolio site contact form backend on Vercel",
 	"license": "MIT",
+	"scripts": {
+		"dev": "npx -y serve ."
+	},
 	"dependencies": {
 		"nodemailer": "^6.9.13"
 	}
